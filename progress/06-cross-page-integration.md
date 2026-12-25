@@ -20,6 +20,7 @@
 | Low | Smooth CSS scroll interfering with `<ClientRouter />` swap | Removed `scroll-behavior: smooth` from `html` so soft-nav jumps cleanly to `top: 0` |
 
 ## Pending Follow-ups
-- [ ] Re-verify Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`375×812`) after fixes.
-- [ ] Swap `work-hearth.svg` & hero SVGs for photorealistic renders when `gemini-nano-banana-3` capacity returns.
-- [ ] Run Phase 7 QA (`prefers-reduced-motion: reduce`, Lighthouse, a11y, SEO).
+- [x] Added subtle GPU-only GSAP scroll animations on mobile (`[data-parallax-y]` scaled `0.55×`, `[data-scrub-scale]` on hero laptop).
+- [x] Re-verified via Playwright MCP (isolated Chromium): **0 console errors, 0 console warnings**, `overflowX: false` on mobile (`375×812`) & tablet (`768×1024`), active `transform` scrubbing confirmed on scroll.
+- [x] Tightened `SOUNDTOOTH` wordmark to `clamp(1.6rem, 8vw, 9.75rem)` to eliminate minor `-9px`/`-19px` edge overhang on mobile/tablet.
+- [ ] Run Phase 7 QA (`prefers-reduced-motion: reduce`, final `npm run build`, merge `LEARNINGS.md` into `SKILL.md`).

@@ -16,14 +16,14 @@ function initAnimations() {
       reduceMotion: "(prefers-reduced-motion: reduce)",
     },
     (context) => {
-      const { isDesktop, reduceMotion } = context.conditions!;
+      const { isMobile, reduceMotion } = context.conditions!;
       if (reduceMotion) return;
 
-      // Hero staggered entrance (never hides primary H1 LCP with a startup delay)
+      // 1. Hero staggered entrance (never hides primary H1 LCP with a startup delay)
       const heroItems = document.querySelectorAll("[data-hero-stagger]");
       if (heroItems.length > 0) {
         gsap.from(heroItems, {
-          y: 26,
+          y: isMobile ? 18 : 26,
           autoAlpha: 0,
           duration: 0.65,
           ease: "power3.out",
@@ -31,38 +31,58 @@ function initAnimations() {
         });
       }
 
-      // Desktop-only scrubbed parallax hooks
-      if (isDesktop) {
-        const parallaxItems = document.querySelectorAll("[data-parallax-y]");
-        parallaxItems.forEach((el) => {
-          const amount = Number((el as HTMLElement).dataset.parallaxY ?? 15);
-          gsap.to(el, {
-            yPercent: amount,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
+      // 2. Scrubbed GPU parallax on desktop & mobile (gentler offset on mobile)
+      const parallaxItems = document.querySelectorAll("[data-parallax-y]");
+      parallaxItems.forEach((el) => {
+        const raw = Number((el as HTMLElement).dataset.parallaxY ?? 12);
+        const amount = isMobile ? raw * 0.55 : raw;
+        gsap.to(el, {
+          yPercent: amount,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
         });
+      });
 
-        const parallaxXItems = document.querySelectorAll("[data-parallax-x]");
-        parallaxXItems.forEach((el) => {
-          const amount = Number((el as HTMLElement).dataset.parallaxX ?? 12);
-          gsap.to(el, {
-            xPercent: amount,
+      // 2b. Scrubbed horizontal GPU parallax (e.g., SOUNDTOOTH wordmark)
+      const parallaxXItems = document.querySelectorAll("[data-parallax-x]");
+      parallaxXItems.forEach((el) => {
+        const raw = Number((el as HTMLElement).dataset.parallaxX ?? -10);
+        const amount = isMobile ? raw * 0.55 : raw;
+        gsap.to(el, {
+          xPercent: amount,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      });
+
+      // 3. Subtle scrubbed zoom-out on hero showcase media (desktop & mobile)
+      const scrubScaleItems = document.querySelectorAll("[data-scrub-scale]");
+      scrubScaleItems.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scale: isMobile ? 1.08 : 1.12 },
+          {
+            scale: 1,
             ease: "none",
             scrollTrigger: {
               trigger: el,
-              start: "top bottom",
+              start: "top 80%",
               end: "bottom top",
               scrub: true,
             },
-          });
-        });
-      }
+          }
+        );
+      });
     }
   );
 }

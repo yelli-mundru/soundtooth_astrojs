@@ -63,6 +63,7 @@ const featuredWork = (await getCollection("work"))
             sizes="(max-width: 768px) 100vw, 50vw"
             loading="eager"
             fetchpriority="high"
+            data-scrub-scale
             class="h-full w-full object-cover"
           />
         </div>
@@ -98,7 +99,10 @@ const featuredWork = (await getCollection("work"))
 
       <!-- Mobile secondary previews -->
       <div class="grid grid-cols-2 gap-3 mt-4 md:hidden">
-        <div class="aspect-[4/5] rounded-xl overflow-hidden shadow">
+        <div
+          data-parallax-y="-8"
+          class="aspect-[4/5] rounded-xl overflow-hidden shadow"
+        >
           <Image
             src={heroPackaging}
             alt="Editorial packaging system showcase"
@@ -108,7 +112,10 @@ const featuredWork = (await getCollection("work"))
             class="h-full w-full object-cover"
           />
         </div>
-        <div class="aspect-[4/5] rounded-xl overflow-hidden shadow">
+        <div
+          data-parallax-y="8"
+          class="aspect-[4/5] rounded-xl overflow-hidden shadow"
+        >
           <Image
             src={heroPoster}
             alt="Swiss-style typographic poster layout"
@@ -137,7 +144,7 @@ const featuredWork = (await getCollection("work"))
       <p
         aria-hidden="true"
         data-parallax-x="-12"
-        class="font-display font-extrabold uppercase text-[clamp(1.85rem,8.8vw,10.25rem)] leading-[0.82] tracking-[-0.04em] text-center whitespace-nowrap text-ink"
+        class="font-display font-extrabold uppercase text-[clamp(1.6rem,8vw,9.75rem)] leading-[0.82] tracking-[-0.04em] text-center whitespace-nowrap text-ink"
       >
         SOUNDTOOTH
       </p>
