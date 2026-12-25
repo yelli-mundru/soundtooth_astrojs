@@ -1,0 +1,214 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MarqueeRow from "../components/ui/MarqueeRow.astro";
+import PillButton from "../components/ui/PillButton.astro";
+import CaseStudyCard from "../components/sections/CaseStudyCard.astro";
+import ClientLogoGrid from "../components/sections/ClientLogoGrid.astro";
+
+import heroLaptop from "../assets/hero/hero-1-laptop.svg";
+import heroPackaging from "../assets/hero/hero-2-packaging.svg";
+import heroPoster from "../assets/hero/hero-3-poster.svg";
+import heroApparel from "../assets/hero/hero-4-apparel.svg";
+
+const featuredWork = (await getCollection("work"))
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="soundtoothsc" theme="light">
+  <!-- 1. Hero (Light canvas) -->
+  <section
+    data-hero
+    class="relative pt-[96px] md:pt-[122px] bg-canvas text-ink overflow-x-clip"
+  >
+    <div class="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 text-center pt-6 md:pt-10 relative z-30">
+      <h1 class="font-display font-extrabold uppercase text-[clamp(3.75rem,13vw,11.5rem)] leading-[0.88] tracking-[-0.03em]">
+        HELLO
+      </h1>
+      <p
+        data-hero-stagger
+        class="font-serif italic text-[clamp(2.85rem,9vw,8rem)] leading-[1.04] mt-1 md:-mt-2 relative z-30"
+      >
+        We are
+      </p>
+    </div>
+
+    <!-- Overlapping 4-image editorial collage -->
+    <div class="max-w-[82rem] mx-auto px-5 md:px-8 lg:px-12 mt-4 md:mt-6 pb-10 md:pb-16 relative z-10">
+      <div class="relative grid grid-cols-12 gap-3 md:gap-4 items-center">
+        <div
+          data-parallax-y="-8"
+          class="hidden md:block col-span-3 aspect-[4/5] rounded-2xl overflow-hidden shadow-lg -rotate-2"
+        >
+          <Image
+            src={heroPackaging}
+            alt="Editorial packaging system showcase"
+            widths={[400, 720]}
+            sizes="24vw"
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <div
+          data-hero-stagger
+          class="col-span-12 md:col-span-6 aspect-[3/2] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl relative z-20"
+        >
+          <Image
+            src={heroLaptop}
+            alt="Flagship e-commerce storefront mockup on laptop"
+            widths={[640, 1024, 1440]}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <div
+          data-parallax-y="10"
+          class="hidden md:block col-span-3 aspect-[4/5] rounded-2xl overflow-hidden shadow-lg rotate-2"
+        >
+          <Image
+            src={heroPoster}
+            alt="Swiss-style typographic poster layout"
+            widths={[400, 720]}
+            sizes="24vw"
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <div
+          data-parallax-y="-12"
+          class="hidden lg:block absolute -bottom-10 left-1/2 -translate-x-1/2 w-36 xl:w-44 aspect-square rounded-2xl overflow-hidden shadow-xl border-4 border-canvas z-30 -rotate-3"
+        >
+          <Image
+            src={heroApparel}
+            alt="Crafted canvas apron close-up"
+            widths={[240, 400]}
+            sizes="180px"
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- Mobile secondary previews -->
+      <div class="grid grid-cols-2 gap-3 mt-4 md:hidden">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden shadow">
+          <Image
+            src={heroPackaging}
+            alt="Editorial packaging system showcase"
+            widths={[360]}
+            sizes="50vw"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="aspect-[4/5] rounded-xl overflow-hidden shadow">
+          <Image
+            src={heroPoster}
+            alt="Swiss-style typographic poster layout"
+            widths={[360]}
+            sizes="50vw"
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Split micro-tagline -->
+    <div
+      data-hero-stagger
+      class="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 pb-6 md:pb-8 grid grid-cols-2 md:flex md:items-center md:justify-between gap-y-2 gap-x-4 font-mono text-[0.7rem] md:text-sm uppercase tracking-[0.06em]"
+    >
+      <span>an</span>
+      <span class="text-right md:text-left">award winning</span>
+      <span>multidisciplinary</span>
+      <span class="text-right md:text-left">design studio</span>
+    </div>
+
+    <!-- Oversized edge-to-edge centered wordmark -->
+    <div class="overflow-hidden leading-none select-none flex justify-center -mb-[1.2vw] px-2">
+      <p
+        aria-hidden="true"
+        data-parallax-x="-12"
+        class="font-display font-extrabold uppercase text-[clamp(1.85rem,8.8vw,10.25rem)] leading-[0.82] tracking-[-0.04em] text-center whitespace-nowrap text-ink"
+      >
+        SOUNDTOOTH
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Focused Capabilities (Dark canvas) -->
+  <section class="bg-canvas-dark text-ink-inverse pt-20 md:pt-28 pb-16 md:pb-24">
+    <div class="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 text-center mb-12 md:mb-16">
+      <h2
+        data-reveal
+        class="font-serif text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[0.98] max-w-4xl mx-auto"
+      >
+        We Design And Develop Future-Focused Solutions By Creating Unique
+      </h2>
+    </div>
+
+    <div class="flex flex-col">
+      <MarqueeRow text="BRAND IDENTITIES" centerLabel="BRAND IDENTITIES" theme="dark" />
+      <MarqueeRow
+        text="E-COMMERCE WEBSITES"
+        centerLabel="E-COMMERCE WEBSITES"
+        theme="dark"
+        durationSeconds={32}
+      />
+      <MarqueeRow
+        text="DESIGN SYSTEMS"
+        centerLabel="DESIGN SYSTEMS"
+        theme="dark"
+        durationSeconds={24}
+      />
+    </div>
+
+    <div class="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 pt-14 md:pt-20 flex flex-col items-center gap-3 text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-ink-inverse/60">
+        Design Partner &amp; Collective
+      </p>
+      <p class="font-serif italic text-2xl md:text-3xl text-ink-inverse/90">
+        Soundtooth Studio Network
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Featured Work (White heading -> Dark showcase -> Pill CTA) -->
+  <section class="bg-canvas text-ink pt-20 md:pt-28 pb-20 md:pb-28">
+    <div class="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12">
+      <h2
+        data-reveal
+        class="font-display font-extrabold uppercase text-[clamp(3.25rem,10vw,9rem)] leading-[0.88] tracking-[-0.03em] mb-12 md:mb-16"
+      >
+        Featured
+        <br />
+        Work
+      </h2>
+    </div>
+
+    <div class="bg-canvas-dark py-12 md:py-20 px-5 md:px-8 lg:px-12">
+      <div class="max-w-[90rem] mx-auto flex flex-col gap-8 md:gap-12">
+        {
+          featuredWork.map((entry) => (
+            <CaseStudyCard entry={entry} variant="featured" />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="max-w-[90rem] mx-auto px-5 md:px-8 lg:px-12 pt-14 md:pt-20 text-center">
+      <PillButton href="/work" theme="light">VIEW ALL</PillButton>
+    </div>
+  </section>
+
+  <!-- 4. Clients (4x5 rounded hairline logo grid) -->
+  <ClientLogoGrid />
+</BaseLayout>

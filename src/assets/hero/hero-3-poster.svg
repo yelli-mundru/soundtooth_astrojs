@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EAEAE6"/>
+  <rect x="90" y="80" width="620" height="840" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+  <!-- Swiss grid poster -->
+  <circle cx="400" cy="360" r="190" fill="#080AF0"/>
+  <rect x="145" y="360" width="510" height="240" fill="#111111"/>
+  <line x1="145" y1="680" x2="655" y2="680" stroke="#111111" stroke-width="4"/>
+  <line x1="145" y1="740" x2="655" y2="740" stroke="#111111" stroke-width="4"/>
+  <rect x="145" y="775" width="220" height="72" rx="36" fill="#E95027"/>
+  <circle cx="585" cy="811" r="36" fill="#E9FE53"/>
+</svg>

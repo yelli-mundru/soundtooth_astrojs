@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#F2EDE4"/>
+  <rect x="130" y="96" width="940" height="580" rx="28" fill="#111111"/>
+  <rect x="158" y="124" width="884" height="524" rx="16" fill="#FAF8F4"/>
+  <!-- Browser bar -->
+  <rect x="158" y="124" width="884" height="44" rx="16" fill="#E9E4DB"/>
+  <circle cx="192" cy="146" r="6" fill="#E95027"/>
+  <circle cx="214" cy="146" r="6" fill="#080AF0"/>
+  <circle cx="236" cy="146" r="6" fill="#111111"/>
+  <!-- Mock editorial e-commerce hero -->
+  <rect x="200" y="206" width="380" height="22" rx="11" fill="#111111"/>
+  <rect x="200" y="246" width="290" height="22" rx="11" fill="#111111"/>
+  <rect x="200" y="294" width="220" height="10" rx="5" fill="#77736A"/>
+  <rect x="200" y="316" width="180" height="10" rx="5" fill="#77736A"/>
+  <rect x="200" y="362" width="150" height="48" rx="24" fill="#080AF0"/>
+  <rect x="640" y="206" width="360" height="398" rx="20" fill="#080AF0"/>
+  <circle cx="820" cy="370" r="118" fill="#E9FE53"/>
+  <path d="M720 470 Q820 330 920 470 Z" fill="#111111"/>
+  <!-- Laptop base -->
+  <path d="M60 676 H1140 L1095 724 H105 Z" fill="#D7D3CB"/>
+  <rect x="490" y="676" width="220" height="14" rx="7" fill="#B5B0A7"/>
+</svg>

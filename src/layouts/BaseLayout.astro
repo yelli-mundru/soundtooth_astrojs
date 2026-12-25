@@ -1,0 +1,76 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import { SITE } from "../data/navigation";
+import Header from "../components/layout/Header.astro";
+import MenuDrawer from "../components/layout/MenuDrawer.astro";
+import Footer from "../components/layout/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: "light" | "dark";
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = "An award-winning multidisciplinary design studio crafting brand identities, e-commerce websites, and design systems.",
+  theme = "light",
+  ogImage,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title === SITE.name ? SITE.titleSuffix : `${title} | ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+
+    <!-- Google Fonts: Syne, Instrument Serif (normal + italic), Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body
+    class:list={[
+      "min-h-[100dvh] flex flex-col overflow-x-clip",
+      theme === "dark" ? "bg-canvas-dark text-ink-inverse" : "bg-canvas text-ink",
+    ]}
+  >
+    <Header theme={theme} />
+    <MenuDrawer />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import "../scripts/menu";
+      import "../scripts/reveal";
+      import "../scripts/animations";
+    </script>
+  </body>
+</html>

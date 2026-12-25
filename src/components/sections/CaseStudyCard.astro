@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import PillButton from "../ui/PillButton.astro";
+import AwardBadge from "../ui/AwardBadge.astro";
+
+interface Props {
+  entry: CollectionEntry<"work">;
+  variant?: "featured" | "index";
+}
+
+const { entry, variant = "featured" } = Astro.props;
+const { title, category, summary, tags, hasAward, coverImage } = entry.data;
+const isFeatured = variant === "featured";
+---
+
+<article
+  data-reveal
+  class:list={[
+    "group relative rounded-3xl overflow-hidden border transition-transform duration-300 ease-[var(--ease-editorial)] hover:-translate-y-1",
+    isFeatured
+      ? "bg-canvas text-ink border-ink/10 p-4 md:p-6"
+      : "bg-surface-dark text-ink-inverse border-white/15 p-4 md:p-6",
+  ]}
+>
+  <a
+    href={`/work/${entry.id}`}
+    class="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange rounded-2xl"
+  >
+    <div class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-surface-grid">
+      <Image
+        src={coverImage}
+        alt={`${title} — ${category} case study showcase`}
+        widths={[640, 1024, 1440]}
+        sizes="(max-width: 768px) 100vw, 1280px"
+        format="webp"
+        loading="lazy"
+        transition:name={`work-cover-${entry.id}`}
+        class="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+      />
+      {
+        hasAward && (
+          <div class="absolute top-3 right-3 md:top-5 md:right-5 bg-canvas-dark/80 backdrop-blur-sm rounded-full p-1">
+            <AwardBadge theme="dark" class="w-16 h-16 md:w-20 md:h-20" />
+          </div>
+        )
+      }
+    </div>
+
+    <div class="pt-5 md:pt-7 pb-1 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="flex flex-col gap-2 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            class:list={[
+              "font-mono text-[0.75rem] uppercase tracking-[0.06em]",
+              isFeatured ? "text-brand-orange" : "text-brand-yellow",
+            ]}
+          >
+            {category}
+          </span>
+        </div>
+        <h3 class="font-display font-extrabold uppercase text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[0.98] tracking-[-0.03em]">
+          {title}
+        </h3>
+        <p
+          class:list={[
+            "text-sm md:text-base leading-relaxed",
+            isFeatured ? "text-ink/75" : "text-ink-inverse/70",
+          ]}
+        >
+          {summary}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        {
+          tags.map((tag) => (
+            <PillButton variant="tag" theme={isFeatured ? "light" : "dark"}>
+              {tag}
+            </PillButton>
+          ))
+        }
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,49 @@
+---
+import { FOOTER_LINKS, SITE, SOCIAL_LINKS } from "../../data/navigation";
+import SocialBadge from "../ui/SocialBadge.astro";
+---
+
+<footer class="bg-canvas-dark text-ink-inverse border-t border-border-dark">
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    <!-- Left block: editorial headline + oversized asterisk -->
+    <div class="px-5 md:px-8 lg:px-12 py-12 md:py-20 flex flex-col justify-between gap-10 md:border-r md:border-border-dark">
+      <p class="font-serif italic text-[clamp(3rem,6vw,5.25rem)] leading-[0.92] tracking-[-0.02em]">
+        this is the
+        <br />
+        footer.
+      </p>
+      <span
+        aria-hidden="true"
+        class="font-display font-bold text-[clamp(5rem,11vw,9rem)] leading-[0.65] select-none self-end md:self-start"
+      >
+        *
+      </span>
+    </div>
+
+    <!-- Right block: 2x2 circular social badges -->
+    <div class="px-5 md:px-8 lg:px-12 py-12 md:py-20 flex items-center justify-center border-t border-border-dark md:border-t-0">
+      <div class="grid grid-cols-2 gap-5 md:gap-8">
+        {SOCIAL_LINKS.map((social) => (
+          <SocialBadge code={social.code} label={social.label} href={social.href} />
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-border-dark px-5 md:px-8 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs md:text-sm uppercase tracking-[0.06em]">
+    <nav aria-label="Footer" class="flex items-center gap-6 md:gap-10">
+      {FOOTER_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="transition-colors duration-200 hover:text-brand-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange rounded"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <p class="text-ink-inverse/80 uppercase">
+      {SITE.name} {SITE.year}
+    </p>
+  </div>
+</footer>

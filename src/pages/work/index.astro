@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudyCard from "../../components/sections/CaseStudyCard.astro";
+import PageSwitcher from "../../components/ui/PageSwitcher.astro";
+
+const projects = (await getCollection("work")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected design & development case studies by soundtoothsc."
+  theme="dark"
+>
+  <section class="pt-[140px] md:pt-[176px] pb-16 md:pb-24 px-5 md:px-8 lg:px-12">
+    <div class="max-w-[90rem] mx-auto">
+      <div class="mb-14 md:mb-20">
+        <p class="font-serif italic text-[clamp(3rem,8vw,7rem)] leading-none text-ink-inverse/90">
+          Our
+        </p>
+        <h1 class="font-display font-extrabold uppercase text-[clamp(4rem,13vw,12rem)] leading-[0.88] tracking-[-0.03em]">
+          Work
+        </h1>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 md:gap-12">
+        {
+          projects.map((entry) => (
+            <CaseStudyCard entry={entry} variant="index" />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <PageSwitcher
+    theme="dark"
+    links={[
+      { label: "HOME", href: "/", caption: "Back to" },
+      { label: "ABOUT", href: "/about", caption: "Learn more" },
+    ]}
+  />
+</BaseLayout>

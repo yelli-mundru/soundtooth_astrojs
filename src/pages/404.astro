@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PillButton from "../components/ui/PillButton.astro";
+---
+
+<BaseLayout title="Not Found" description="Page not found." theme="dark">
+  <section class="min-h-[72dvh] pt-[140px] pb-20 px-5 md:px-8 lg:px-12 flex flex-col items-center justify-center text-center gap-8">
+    <p class="font-mono text-xs uppercase tracking-[0.08em] text-brand-orange">Error 404</p>
+    <h1 class="font-display font-extrabold uppercase text-[clamp(3rem,10vw,8rem)] leading-[0.92] tracking-[-0.03em]">
+      Lost Page
+    </h1>
+    <p class="font-serif italic text-2xl md:text-3xl text-ink-inverse/75">
+      This route does not exist.
+    </p>
+    <PillButton href="/" theme="dark">
+      GO HOME
+    </PillButton>
+  </section>
+</BaseLayout>

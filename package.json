@@ -1,0 +1,26 @@
+{
+  "name": "soundtoothsc",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write \"src/**/*.{astro,css,js,ts,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{astro,css,js,ts,json,md}\"",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "gsap": "^3.12.7",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

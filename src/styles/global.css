@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Colors */
+  --color-canvas: #ffffff;
+  --color-canvas-dark: #000000;
+  --color-surface-dark: #020202;
+  --color-surface-grid: #161616;
+  --color-ink: #000000;
+  --color-ink-inverse: #ffffff;
+  --color-ink-muted: #6b6b6b;
+  --color-border-light: #e2e2e2;
+  --color-border-dark: rgba(255, 255, 255, 0.25);
+  --color-brand-orange: #e95027;
+  --color-brand-blue: #080af0;
+  --color-brand-yellow: #e9fe53;
+
+  /* Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    overflow-x: clip;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Safety net for users with reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Tier 2 — Pure CSS Marquee (0 KB JS) */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 28s) linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Tier 2 — Slow rotating award ring (0 KB JS) */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.award-ring-spin {
+  animation: slow-spin 18s linear infinite;
+}
+
+/* Tier 4 — Progressive Enhancement Reveal (visible by default if JS fails) */
+[data-reveal] {
+  transition-property: transform, opacity;
+  transition-duration: 600ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+html.js-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}

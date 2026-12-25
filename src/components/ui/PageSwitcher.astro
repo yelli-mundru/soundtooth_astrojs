@@ -1,0 +1,49 @@
+---
+interface SwitchLink {
+  label: string;
+  href: string;
+  caption?: string;
+}
+
+interface Props {
+  links: SwitchLink[];
+  theme?: "light" | "dark";
+}
+
+const { links, theme = "light" } = Astro.props;
+const isDark = theme === "dark";
+---
+
+<section
+  aria-label="Page navigation"
+  class:list={[
+    "border-t",
+    isDark ? "border-white/20 bg-canvas-dark text-ink-inverse" : "border-ink/15 bg-canvas text-ink",
+  ]}
+>
+  <div class:list={["grid grid-cols-1", links.length > 1 ? "md:grid-cols-2" : ""]}>
+    {links.map((link, idx) => (
+      <a
+        href={link.href}
+        class:list={[
+          "group flex flex-col items-center justify-center gap-2 py-14 md:py-20 px-6 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-orange",
+          idx > 0
+            ? isDark
+              ? "border-t md:border-t-0 md:border-l border-white/20"
+              : "border-t md:border-t-0 md:border-l border-ink/15"
+            : "",
+          isDark ? "hover:bg-ink-inverse hover:text-ink" : "hover:bg-ink hover:text-ink-inverse",
+        ]}
+      >
+        {link.caption && (
+          <span class="font-mono text-xs uppercase tracking-[0.06em] opacity-70">
+            {link.caption}
+          </span>
+        )}
+        <span class="font-display font-extrabold uppercase text-[clamp(2.25rem,5.5vw,4.5rem)] leading-none tracking-[-0.03em] transition-transform duration-200 group-hover:scale-[1.03]">
+          {link.label}
+        </span>
+      </a>
+    ))}
+  </div>
+</section>

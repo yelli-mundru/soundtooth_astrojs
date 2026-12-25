@@ -1,0 +1,54 @@
+---
+interface Props {
+  label?: string;
+  theme?: "light" | "dark";
+  class?: string;
+}
+
+const {
+  label = "AWARD WINNER • DESIGN EXCELLENCE •",
+  theme = "dark",
+  class: className = "",
+} = Astro.props;
+
+const strokeColor = theme === "dark" ? "#ffffff" : "#000000";
+---
+
+<div
+  class:list={[
+    "relative inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 select-none",
+    className,
+  ]}
+  role="img"
+  aria-label="Award winning project"
+>
+  <svg
+    viewBox="0 0 120 120"
+    class="w-full h-full award-ring-spin"
+    aria-hidden="true"
+  >
+    <defs>
+      <path
+        id="award-circle-path"
+        d="M 60, 60 m -43, 0 a 43,43 0 1,1 86,0 a 43,44 0 1,1 -86,0"
+      />
+    </defs>
+    <text
+      fill={strokeColor}
+      font-size="9.5"
+      font-family="Geist Mono, monospace"
+      letter-spacing="1.4"
+    >
+      <textPath href="#award-circle-path" textLength="264" lengthAdjust="spacing">
+        {label}
+      </textPath>
+    </text>
+  </svg>
+  <span
+    aria-hidden="true"
+    class="absolute inset-0 flex items-center justify-center font-serif italic text-2xl md:text-3xl"
+    style={`color: ${strokeColor};`}
+  >
+    *
+  </span>
+</div>

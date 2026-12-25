@@ -1,0 +1,19 @@
+---
+interface Props {
+  code: string;
+  label: string;
+  href: string;
+}
+
+const { code, label, href } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={label}
+  class="inline-flex items-center justify-center w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full border border-border-dark font-display font-semibold text-xl md:text-2xl tracking-[-0.02em] transition-colors duration-200 hover:bg-ink-inverse hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange"
+>
+  {code}
+</a>
