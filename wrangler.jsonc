@@ -1,12 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "soundtoothsc",
+  "name": "soundtooth-astrojs",
   "main": "./dist/_worker.js/index.js",
   "compatibility_date": "2026-12-26",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist"
+  },
+  "vars": {
+    "SUPABASE_URL": "https://husjjrosefwzdmogedcj.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_1ma1wp4ayXwclYPaeeQ8Ag_IJ6oFuVS"
   },
   "observability": {
     "enabled": true
