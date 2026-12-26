@@ -1,0 +1,195 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { user, supabase } = Astro.locals;
+// Defense in depth (middleware already redirects logged-out users)
+if (!user) {
+  return Astro.redirect("/login");
+}
+
+// Never cache private per-user HTML on CDN or browser
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const error = Astro.url.searchParams.get("error");
+const message = Astro.url.searchParams.get("message");
+
+// RLS automatically returns ONLY public rows + this user's own private rows!
+const { data: notes, error: fetchError } = await supabase
+  .from("notes")
+  .select("id, user_id, title, body, is_public, created_at")
+  .eq("user_id", user.id)
+  .order("created_at", { ascending: false });
+---
+
+<BaseLayout
+  title="Dashboard"
+  description="Protected SSR page gated by Supabase Auth + HttpOnly cookies."
+  theme="dark"
+>
+  <section class="pt-[136px] md:pt-[168px] pb-24 px-5 md:px-8 lg:px-12">
+    <div class="max-w-[70rem] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/15 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.08em] text-brand-yellow mb-3">
+            Protected SSR • RLS Active
+          </p>
+          <h1 class="font-display font-extrabold uppercase text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.92] tracking-[-0.03em]">
+            Dashboard
+          </h1>
+          <p class="font-mono text-xs md:text-sm text-ink-inverse/70 mt-3">
+            Signed in as <span class="text-ink-inverse">{user.email}</span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="/lab/live"
+            data-astro-reload
+            class="rounded-full border border-white/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.06em] whitespace-nowrap hover:border-ink-inverse transition-colors"
+          >
+            Public Feed
+          </a>
+          <form method="POST" action="/api/auth/logout" data-astro-reload>
+            <button
+              type="submit"
+              class="rounded-full bg-brand-orange text-ink px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.06em] whitespace-nowrap cursor-pointer hover:bg-brand-yellow transition-colors"
+            >
+              Sign Out
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {(error || fetchError) && (
+        <div
+          role="alert"
+          class="rounded-2xl border border-brand-orange bg-brand-orange/15 px-5 py-4 mb-6 font-mono text-sm"
+        >
+          {error ?? fetchError?.message}
+        </div>
+      )}
+
+      {message && (
+        <div class="rounded-2xl border border-brand-yellow/60 bg-brand-yellow/10 px-5 py-4 mb-6 font-mono text-sm text-brand-yellow">
+          {message}
+        </div>
+      )}
+
+      <!-- Add Note form (plain HTML POST -> /api/notes) -->
+      <form
+        method="POST"
+        action="/api/notes"
+        data-astro-reload
+        class="rounded-3xl border border-white/15 bg-surface-dark p-6 md:p-8 mb-12 flex flex-col gap-4"
+      >
+        <input type="hidden" name="_action" value="create" />
+        <h2 class="font-serif italic text-3xl mb-1">Add a note</h2>
+
+        <div class="flex flex-col gap-2">
+          <label for="title" class="font-mono text-xs uppercase tracking-[0.06em] text-ink-inverse/70">
+            Title
+          </label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            required
+            maxlength="160"
+            placeholder="Write a quick note..."
+            class="rounded-xl border border-white/20 bg-canvas-dark px-4 py-3 text-base text-ink-inverse placeholder:text-ink-inverse/35 focus-visible:outline-2 focus-visible:outline-brand-yellow"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="body" class="font-mono text-xs uppercase tracking-[0.06em] text-ink-inverse/70">
+            Body (optional)
+          </label>
+          <textarea
+            id="body"
+            name="body"
+            rows="2"
+            placeholder="Details..."
+            class="rounded-xl border border-white/20 bg-canvas-dark px-4 py-3 text-base text-ink-inverse placeholder:text-ink-inverse/35 focus-visible:outline-2 focus-visible:outline-brand-yellow"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <label class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] cursor-pointer">
+            <input
+              type="checkbox"
+              name="is_public"
+              class="w-4 h-4 accent-brand-yellow"
+            />
+            Show on public /lab/live feed
+          </label>
+
+          <button
+            type="submit"
+            class="rounded-full bg-ink-inverse text-ink px-7 py-3 font-display font-bold uppercase text-sm tracking-[-0.01em] cursor-pointer hover:bg-brand-yellow transition-colors"
+          >
+            Save Note
+          </button>
+        </div>
+      </form>
+
+      <!-- User's notes -->
+      <div class="flex items-baseline justify-between mb-5">
+        <h2 class="font-display font-extrabold uppercase text-2xl md:text-3xl tracking-[-0.02em]">
+          Your Notes
+        </h2>
+        <span class="font-mono text-xs text-ink-inverse/60">
+          {notes?.length ?? 0} total
+        </span>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-4">
+        {notes?.map((note) => (
+          <li class="rounded-2xl border border-white/15 bg-surface-dark p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-3">
+                <span
+                  class:list={[
+                    "font-mono text-[0.7rem] uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-full border",
+                    note.is_public
+                      ? "border-brand-yellow/60 text-brand-yellow"
+                      : "border-white/25 text-ink-inverse/65",
+                  ]}
+                >
+                  {note.is_public ? "Public" : "Private"}
+                </span>
+                <time class="font-mono text-[0.7rem] text-ink-inverse/50">
+                  {new Date(note.created_at).toLocaleString()}
+                </time>
+              </div>
+              <h3 class="font-display font-bold text-xl">{note.title}</h3>
+              {note.body && (
+                <p class="text-sm text-ink-inverse/75 leading-relaxed">
+                  {note.body}
+                </p>
+              )}
+            </div>
+
+            <form method="POST" action="/api/notes" data-astro-reload class="shrink-0">
+              <input type="hidden" name="_action" value="delete" />
+              <input type="hidden" name="id" value={note.id} />
+              <button
+                type="submit"
+                class="rounded-full border border-white/25 px-4 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.06em] cursor-pointer hover:border-brand-orange hover:text-brand-orange transition-colors"
+              >
+                Delete
+              </button>
+            </form>
+          </li>
+        ))}
+      </ul>
+
+      {(!notes || notes.length === 0) && (
+        <p class="font-mono text-sm text-ink-inverse/55 border border-dashed border-white/20 rounded-2xl p-8 text-center">
+          No notes yet. Create one above — private notes stay invisible to other users via Postgres RLS.
+        </p>
+      )}
+    </div>
+  </section>
+</BaseLayout>

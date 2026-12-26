@@ -1,0 +1,103 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PillButton from "../../components/ui/PillButton.astro";
+
+// Never cache dynamic SSR demo output
+Astro.response.headers.set("Cache-Control", "no-store");
+
+const renderedAt = new Date().toISOString();
+const { supabase, user } = Astro.locals;
+
+const { data: notes, error } = await supabase
+  .from("notes")
+  .select("id, title, body, is_public, created_at")
+  .eq("is_public", true)
+  .order("created_at", { ascending: false });
+---
+
+<BaseLayout
+  title="Live SSR Feed"
+  description="Public SSR page reading live rows from local Supabase Postgres."
+  theme="light"
+>
+  <section class="pt-[136px] md:pt-[168px] pb-20 px-5 md:px-8 lg:px-12">
+    <div class="max-w-[70rem] mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <span class="font-mono text-xs uppercase tracking-[0.08em] text-brand-orange">
+          Public SSR • export const prerender = false
+        </span>
+        <span class="font-mono text-xs text-ink-muted">
+          Rendered: {renderedAt}
+        </span>
+      </div>
+
+      <h1 class="font-display font-extrabold uppercase text-[clamp(2.5rem,7vw,6rem)] leading-[0.92] tracking-[-0.03em] mb-4">
+        Live Feed
+      </h1>
+      <p class="font-serif italic text-2xl md:text-3xl text-ink/75 max-w-2xl mb-10">
+        Hit refresh — this timestamp and every row below come straight from local
+        Supabase Postgres on each request.
+      </p>
+
+      <div class="flex flex-wrap gap-3 mb-12">
+        <PillButton href="/lab/live" variant="tag" theme="light">
+          Refresh SSR
+        </PillButton>
+        {user ? (
+          <a
+            href="/dashboard"
+            data-astro-reload
+            class="inline-flex items-center rounded-full bg-ink text-ink-inverse font-mono text-xs uppercase tracking-[0.06em] px-4 py-1.5 hover:bg-brand-orange transition-colors"
+          >
+            Go to Dashboard ({user.email})
+          </a>
+        ) : (
+          <a
+            href="/login"
+            data-astro-reload
+            class="inline-flex items-center rounded-full bg-ink text-ink-inverse font-mono text-xs uppercase tracking-[0.06em] px-4 py-1.5 hover:bg-brand-orange transition-colors"
+          >
+            Sign In → Dashboard
+          </a>
+        )}
+      </div>
+
+      {error && (
+        <div class="rounded-2xl border border-brand-orange bg-brand-orange/10 p-6 mb-8 font-mono text-sm">
+          Supabase error: {error.message}
+        </div>
+      )}
+
+      <ul class="grid grid-cols-1 gap-4">
+        {notes?.map((note) => (
+          <li class="rounded-2xl border border-ink/15 p-6 md:p-8 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-brand-blue">
+                Public Note
+              </span>
+              <time class="font-mono text-[0.7rem] text-ink-muted">
+                {new Date(note.created_at).toLocaleString()}
+              </time>
+            </div>
+            <h2 class="font-display font-bold text-xl md:text-2xl tracking-[-0.02em]">
+              {note.title}
+            </h2>
+            {note.body && (
+              <p class="text-sm md:text-base text-ink/75 leading-relaxed">
+                {note.body}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {(!notes || notes.length === 0) && !error && (
+        <p class="font-mono text-sm text-ink-muted border border-dashed border-ink/20 rounded-2xl p-8 text-center">
+          No public notes yet. Sign in to /dashboard and publish one!
+        </p>
+      )}
+    </div>
+  </section>
+</BaseLayout>

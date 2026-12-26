@@ -1,7 +1,7 @@
 # Implementation Log — `soundtoothsc`
 
 > Reference: `https://houndstoothsc.com/`
-> Current Phase: **Phase 6 — Cross-Page Integration (Fixes Applied)**
+> Current Phase: **Complete (Phases 1–7 Done)**
 > Design System: [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)
 
 ## Milestone Tracker
@@ -13,9 +13,9 @@
 | [03 — Technical Architecture](./progress/03-technical-architecture.md) | Done | Folder map, routing, Content Collection schema, GSAP contract |
 | [04 — Shared Foundation](./progress/04-shared-foundation.md) | Done | Astro 5+, Tailwind v4, GSAP, shell & scripts built (617ms) |
 | 05 — Page Implementation | Done | [Home](./progress/05-pages/home.md) · [Work](./progress/05-pages/work.md) · [About](./progress/05-pages/about.md) · [Case Study](./progress/05-pages/case-study.md) |
-| [06 — Cross-Page Integration](./progress/06-cross-page-integration.md) | In Progress | QA pass #1 complete; all 9 high/medium/low code fixes applied |
-| 07 — Optimization & QA | Pending | Lighthouse, `prefers-reduced-motion`, a11y, SEO, `npm run build` |
+| [06 — Cross-Page Integration](./progress/06-cross-page-integration.md) | Done | QA pass #1, 9 fixes applied, mobile GSAP + `data-parallax-x` verified |
+| [07 — Optimization & QA](./progress/07-optimization-qa.md) | Done | Reduced-motion, SEO, a11y, bundle check & learnings merged to `SKILL.md` |
 
 ## Resume Pointer
-- **Stopped at:** All 9 QA fixes applied & rebuilt green (7 static pages in **1.04s**).
-- **Next action:** Re-verify fixes in browser (desktop, tablet `768px`, mobile `375px`), then run **Phase 7 — Optimization & QA**.
+- **Project status:** All 7 phases complete (`7 static pages built in 1.12s`, zero errors).
+- **Optional next steps:** Swap the 4 hero SVGs for photorealistic renders, add more `src/content/work/*.md` case studies, or deploy `dist/` to Netlify/Cloudflare Pages.

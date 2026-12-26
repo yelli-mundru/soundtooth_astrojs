@@ -1,6 +1,6 @@
 # Phase 6 — Cross-Page Integration & Visual QA Fixes
 
-> Status: **Fixes Applied — Ready for Re-Verification** (2026-12-26)
+> Status: **Done** (2026-12-26)
 
 ## QA Pass #1 Findings (`http://localhost:4321/`)
 - **Console Errors:** 0 (72/72 network requests `200 OK`, fonts & Astro `_image` WebP/SVG assets loaded cleanly).

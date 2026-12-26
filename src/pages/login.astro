@@ -1,0 +1,156 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+if (Astro.locals.user) {
+  return Astro.redirect("/dashboard");
+}
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const error = Astro.url.searchParams.get("error");
+const message = Astro.url.searchParams.get("message");
+const email = Astro.url.searchParams.get("email") ?? "";
+const step = Astro.url.searchParams.get("step") === "verify" && email ? "verify" : "email";
+---
+
+<BaseLayout
+  title={step === "verify" ? "Verify Code" : "Sign In"}
+  description="Local Supabase email OTP cookie-based SSR authentication lab."
+  theme="light"
+>
+  <section class="pt-[140px] md:pt-[176px] pb-24 px-5 md:px-8 lg:px-12">
+    <div class="max-w-xl mx-auto">
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-brand-orange mb-3">
+        Supabase SSR Auth Lab • Email OTP
+      </p>
+      <h1 class="font-display font-extrabold uppercase text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.94] tracking-[-0.03em] mb-4">
+        {step === "verify" ? "Enter Code" : "Sign In"}
+      </h1>
+      <p class="text-sm md:text-base text-ink/70 mb-8">
+        {step === "verify"
+          ? `We sent a 6-digit login code to ${email}. New accounts are created automatically.`
+          : "Passwordless sign in — works for both new and existing accounts."}
+      </p>
+
+      {error && (
+        <div
+          role="alert"
+          class="rounded-2xl border border-brand-orange bg-brand-orange/10 px-5 py-4 mb-6 text-sm font-mono"
+        >
+          {error}
+        </div>
+      )}
+
+      {message && (
+        <div class="rounded-2xl border border-brand-blue bg-brand-blue/5 px-5 py-4 mb-6 text-sm font-mono">
+          {message}
+        </div>
+      )}
+
+      {step === "email" ? (
+        <form
+          method="POST"
+          action="/api/auth/login"
+          data-astro-reload
+          class="rounded-3xl border border-ink p-6 md:p-8 flex flex-col gap-5"
+        >
+          <div class="flex flex-col gap-2">
+            <label for="email" class="font-mono text-xs uppercase tracking-[0.06em]">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              value={email}
+              placeholder="you@example.com"
+              class="rounded-xl border border-ink/25 px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-brand-orange"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="mt-2 rounded-full bg-ink text-ink-inverse font-display font-bold uppercase tracking-[-0.01em] py-4 cursor-pointer transition-colors hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange"
+          >
+            Send OTP Code
+          </button>
+        </form>
+      ) : (
+        <div class="rounded-3xl border border-ink p-6 md:p-8 flex flex-col gap-5">
+          <form
+            method="POST"
+            action="/api/auth/verify"
+            data-astro-reload
+            class="flex flex-col gap-5"
+          >
+            <input type="hidden" name="email" value={email} />
+
+            <div class="flex flex-col gap-2">
+              <label for="token" class="font-mono text-xs uppercase tracking-[0.06em]">
+                6-Digit Code
+              </label>
+              <input
+                id="token"
+                name="token"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                required
+                autocomplete="one-time-code"
+                placeholder="123456"
+                class="rounded-xl border border-ink/25 px-4 py-3 font-mono text-2xl tracking-[0.35em] text-center focus-visible:outline-2 focus-visible:outline-brand-orange"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="mt-2 rounded-full bg-ink text-ink-inverse font-display font-bold uppercase tracking-[-0.01em] py-4 cursor-pointer transition-colors hover:bg-brand-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange"
+            >
+              Verify &amp; Sign In
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-ink/15 flex items-center justify-between gap-4 font-mono text-xs">
+            <a href="/login" data-astro-reload class="underline hover:text-brand-orange">
+              Use different email
+            </a>
+            <form method="POST" action="/api/auth/login" data-astro-reload>
+              <input type="hidden" name="email" value={email} />
+              <button
+                type="submit"
+                class="underline cursor-pointer hover:text-brand-orange"
+              >
+                Resend code
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      <p class="mt-6 text-center font-mono text-xs text-ink-muted">
+        {import.meta.env.DEV && (
+          <>
+            Local OTP inbox:
+            <a
+              href="http://127.0.0.1:54324"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:text-brand-orange ml-1"
+            >
+              Mailpit (127.0.0.1:54324)
+            </a>
+            ·
+          </>
+        )}
+        <a href="/lab/live" data-astro-reload class="underline hover:text-brand-orange ml-1">
+          Public SSR feed
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
